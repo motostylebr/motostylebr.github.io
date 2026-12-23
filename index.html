@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MotoStyleBR — Achados para sua moto</title>
+<meta name="description" content="Acessórios, peças e produtos garimpados para motociclistas.">
+<style>
+:root{color-scheme:dark;--bg:#0b0f0c;--card:#151b16;--line:#263128;--text:#f4f7f4;--muted:#aeb9af;--green:#9be815;--green2:#65a30d}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#1d2b12 0,transparent 60%),var(--bg);color:var(--text)}
+.wrap{width:min(920px,100%);margin:0 auto;padding:28px 18px 48px}
+header{text-align:center;padding:26px 10px 18px}.logo{display:inline-grid;place-items:center;width:76px;height:76px;border:2px solid var(--green);border-radius:24px;font-size:38px;background:#10160f;box-shadow:0 0 32px #9be81533}
+h1{margin:16px 0 6px;font-size:clamp(30px,7vw,48px);letter-spacing:-.03em}h1 span{color:var(--green)}
+.sub{margin:0 auto;color:var(--muted);max-width:560px;line-height:1.55}.badge{display:inline-block;margin-top:16px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:#d9e6d9;background:#111711;font-size:13px}
+.section-title{display:flex;align-items:center;gap:12px;margin:34px 0 14px;font-size:20px}.section-title:after{content:"";height:1px;background:var(--line);flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,#171e18,#121713);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px #0006}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#202820}.body{padding:16px}.tag{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.card h2{font-size:19px;line-height:1.3;margin:8px 0}.desc{color:var(--muted);line-height:1.5;margin:0 0 14px}.price{font-size:26px;font-weight:900}.old{color:var(--muted);text-decoration:line-through;margin-right:8px}.note{color:var(--muted);font-size:12px;margin-top:4px}
+.btn{display:block;text-align:center;margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--green);color:#101604;text-decoration:none;font-weight:900}.btn:active{transform:scale(.99)}
+.empty{border:1px dashed #3a4a3c;border-radius:22px;padding:28px 20px;text-align:center;color:var(--muted);background:#101510}
+footer{margin-top:38px;color:var(--muted);font-size:13px;line-height:1.6;text-align:center}footer a{color:var(--green)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<div class="logo" aria-hidden="true">🏍️</div>
+<h1>Moto<span>Style</span>BR</h1>
+<p class="sub">Achados que sua moto merece: acessórios, peças e produtos garimpados para motociclistas.</p>
+<div class="badge">🔥 Um achado novo por dia</div>
+</header>
+<h2 class="section-title">Achado do dia</h2>
+<section id="featured"></section>
+<h2 class="section-title">Achados anteriores</h2>
+<section id="products" class="grid"></section>
+<footer>
+<p>Os preços são conferidos na data da publicação e podem mudar no Mercado Livre.</p>
+<p>Este site contém links de afiliado. Se você comprar por eles, posso receber uma comissão, sem custo extra para você. #publi</p>
+<p><a href="https://www.instagram.com/motostylebr_achados_de_moto/" rel="noopener">@motostylebr_achados_de_moto</a></p>
+</footer>
+</main>
+<script>
+// Produtos entram aqui, do mais novo para o mais antigo.
+// Exemplo: {title:"", description:"", price:"R$ 00,00", oldPrice:"", image:"", url:"https://...", category:"Acessórios", checkedAt:"23/12/2026"}
+const products = [];
+const card = (p, featured=false) => `
+<article class="card">
+${p.image ? `<img src="${p.image}" alt="${p.title}" loading="lazy">` : ""}
+<div class="body">
+<div class="tag">${featured ? "🔥 Achado do dia" : (p.category || "Achado")}</div>
+<h2>${p.title}</h2>
+<p class="desc">${p.description || ""}</p>
+<div>${p.oldPrice ? `<span class="old">${p.oldPrice}</span>` : ""}<span class="price">${p.price}</span></div>
+<div class="note">Preço conferido em ${p.checkedAt}. Pode mudar no Mercado Livre.</div>
+<a class="btn" href="${p.url}" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
+</div>
+</article>`;
+const featured = document.getElementById('featured');
+const list = document.getElementById('products');
+if (!products.length) {
+  featured.innerHTML = '<div class="empty"><strong>Estamos reformulando a página.</strong><br>Novos achados chegando por aqui. Volte em breve!</div>';
+  list.innerHTML = '<div class="empty">Os próximos achados vão aparecer nesta área.</div>';
+} else {
+  featured.innerHTML = card(products[0], true);
+  list.innerHTML = products.slice(1).map(p => card(p)).join('') || '<div class="empty">Novos achados a caminho.</div>';
+}
+</script>
+</body>
+</html>
