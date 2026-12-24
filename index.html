@@ -50,7 +50,9 @@ footer{margin-top:38px;color:#c9c9d1;font-size:13px;line-height:1.6;text-align:c
 <script>
 // Produtos entram aqui, do mais novo para o mais antigo.
 // Exemplo: {title:"", description:"", price:"R$ 00,00", oldPrice:"", image:"", url:"https://...", category:"Acessórios", checkedAt:"23/12/2026"}
-const products = [];
+const products = [
+{title:"Capa protetora impermeável pra bike e bike elétrica", description:"Proteção UV, tamanho universal. 1º em Capas de Bicicleta no Mercado Livre, nota 4.7 e +10 mil vendidos. Envio Full.", price:"R$ 39,90", oldPrice:"R$ 59,90", image:"assets/produto-capa-bike.jpg", url:"https://meli.la/1vq1o5c", category:"🚲 Bike e elétricas", checkedAt:"24/12/2026"}
+];
 const card = (p, featured=false) => `
 <article class="card">
 ${p.image ? `<img src="${p.image}" alt="${p.title}" loading="lazy">` : ""}
