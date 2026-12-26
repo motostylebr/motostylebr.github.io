@@ -42,7 +42,7 @@ footer{margin-top:38px;color:#c9c9d1;font-size:13px;line-height:1.6;text-align:c
 <h2 class="section-title">Achados anteriores</h2>
 <section id="products" class="grid"></section>
 <footer>
-<p>Os preços são conferidos na data da publicação e podem mudar no Mercado Livre.</p>
+<p>As promoções são conferidas na data da publicação e podem mudar no Mercado Livre. Confira o preço atual no link do produto.</p>
 <p>Este site contém links de afiliado. Se você comprar por eles, posso receber uma comissão, sem custo extra para você. #publi</p>
 <p><a href="https://www.instagram.com/rolestylebr.achados/" rel="noopener">@rolestylebr.achados</a></p>
 </footer>
@@ -51,9 +51,9 @@ footer{margin-top:38px;color:#c9c9d1;font-size:13px;line-height:1.6;text-align:c
 // Produtos entram aqui, do mais novo para o mais antigo.
 // Exemplo: {title:"", description:"", price:"R$ 00,00", oldPrice:"", image:"", url:"https://...", category:"Acessórios", checkedAt:"23/12/2026"}
 const products = [
-{title:"Par farol milha moto Angel Eye U7 LED auxiliar", description:"Azul e branco, com interruptor e suportes. Mais vendido, 2º em Faróis, nota 4.6 e +10 mil vendidos. Frete grátis acima de R$ 19, ou 12x de R$ 6,79.", price:"R$ 68,99", oldPrice:"R$ 208", image:"assets/produto-farol-u7.jpg", url:"https://meli.la/2CtxQCB", category:"🏍️ Moto", checkedAt:"26/12/2026"},
-{title:"Bag bagageiro Baslu pra scooter elétrica e bike", description:"Material Oxford com P.U., 23,1 x 27 x 38,9 cm, 880 g. Loja oficial Baslu, nota 4.7. Ou 12x de R$ 25,89.", price:"R$ 264,69", oldPrice:"R$ 339,90", image:"assets/produto-bag-baslu.jpg", url:"https://meli.la/1Fkd7AH", category:"⚡ Elétricas", checkedAt:"25/12/2026"},
-{title:"Capa protetora impermeável pra bike e bike elétrica", description:"Proteção UV, tamanho universal. 1º em Capas de Bicicleta no Mercado Livre, nota 4.7 e +10 mil vendidos. Envio Full.", price:"R$ 39,90", oldPrice:"R$ 59,90", image:"assets/produto-capa-bike.jpg", url:"https://meli.la/1vq1o5c", category:"🚲 Bike e elétricas", checkedAt:"24/12/2026"}
+{title:"Par farol milha moto Angel Eye U7 LED auxiliar", description:"Azul e branco, com interruptor e suportes. Mais vendido, 2º em Faróis, nota 4.6 e +10 mil vendidos.", price:"66% OFF hoje", oldPrice:"", image:"assets/produto-farol-u7.jpg", url:"https://meli.la/2CtxQCB", category:"🏍️ Moto", checkedAt:"26/12/2026"},
+{title:"Bag bagageiro Baslu pra scooter elétrica e bike", description:"Material Oxford com P.U., 23,1 x 27 x 38,9 cm, 880 g. Loja oficial Baslu, nota 4.7.", price:"22% OFF", oldPrice:"", image:"assets/produto-bag-baslu.jpg", url:"https://meli.la/1Fkd7AH", category:"⚡ Elétricas", checkedAt:"25/12/2026"},
+{title:"Capa protetora impermeável pra bike e bike elétrica", description:"Proteção UV, tamanho universal. 1º em Capas de Bicicleta no Mercado Livre, nota 4.7 e +10 mil vendidos. Envio Full.", price:"33% OFF", oldPrice:"", image:"assets/produto-capa-bike.jpg", url:"https://meli.la/1vq1o5c", category:"🚲 Bike e elétricas", checkedAt:"24/12/2026"}
 ];
 const card = (p, featured=false) => `
 <article class="card">
@@ -63,7 +63,7 @@ ${p.image ? `<img src="${p.image}" alt="${p.title}" loading="lazy">` : ""}
 <h2>${p.title}</h2>
 <p class="desc">${p.description || ""}</p>
 <div>${p.oldPrice ? `<span class="old">${p.oldPrice}</span>` : ""}<span class="price">${p.price}</span></div>
-<div class="note">Preço conferido em ${p.checkedAt}. Pode mudar no Mercado Livre.</div>
+<div class="note">Promoção conferida em ${p.checkedAt}. Confira o preço atual no Mercado Livre.</div>
 <a class="btn" href="${p.url}" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
 </div>
 </article>`;
