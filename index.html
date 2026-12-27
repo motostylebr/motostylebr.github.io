@@ -3,80 +3,212 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rolê Style BR — Achados para moto, carro e bike</title>
-<meta name="description" content="Acessórios, peças e produtos garimpados para moto, carro, bicicleta e moto elétrica.">
+<title>Rolê Style BR | Achados — Achados que fazem a diferença no seu rolê!</title>
+<meta name="description" content="Rolê Style BR | Achados: ofertas selecionadas para moto, carro, bicicleta, moto elétrica e tecnologia. Achados que fazem a diferença no seu rolê!">
+<meta property="og:title" content="Rolê Style BR | Achados">
+<meta property="og:description" content="Achados que fazem a diferença no seu rolê! Moto, carro, bike, elétricas e tecnologia.">
+<meta property="og:image" content="assets/perfil.jpg">
 <link rel="icon" href="assets/perfil.jpg">
 <style>
-:root{color-scheme:dark;--bg:#070708;--card:rgba(20,20,23,.92);--line:#33333a;--text:#f5f5f7;--muted:#b8b8c0;--red:#e8262f;--red2:#ff4650;--silver:#d7d7de}
-*{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);background:var(--bg)}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:url("assets/fundo.jpg") center top/cover no-repeat}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,5,7,.55),rgba(5,5,7,.88) 55%,rgba(5,5,7,.96))}
-.wrap{width:min(920px,100%);margin:0 auto;padding:28px 18px 48px}
-header{text-align:center;padding:26px 10px 18px}
-.logo{width:148px;height:148px;border-radius:50%;object-fit:cover;border:2px solid #4a4a52;box-shadow:0 0 0 4px rgba(232,38,47,.25),0 18px 44px rgba(0,0,0,.7)}
-h1{margin:18px 0 6px;font-size:clamp(30px,7vw,48px);letter-spacing:-.03em;text-shadow:0 2px 18px rgba(0,0,0,.8)}h1 span{color:var(--red2)}
-.sub{margin:0 auto;color:#d5d5dc;max-width:560px;line-height:1.55;text-shadow:0 1px 10px rgba(0,0,0,.9)}
-.badge{display:inline-block;margin-top:16px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:#ececf0;background:rgba(16,16,19,.82);font-size:13px;backdrop-filter:blur(6px)}
-.section-title{display:flex;align-items:center;gap:12px;margin:34px 0 14px;font-size:20px;text-shadow:0 1px 10px rgba(0,0,0,.9)}.section-title:after{content:"";height:1px;background:linear-gradient(90deg,var(--red),transparent);flex:1}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:linear-gradient(180deg,rgba(28,28,33,.95),rgba(16,16,19,.95));border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.55)}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#1c1c20}.body{padding:16px}.tag{color:var(--red2);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.card h2{font-size:19px;line-height:1.3;margin:8px 0}.desc{color:var(--muted);line-height:1.5;margin:0 0 14px}.price{font-size:26px;font-weight:900}.old{color:var(--muted);text-decoration:line-through;margin-right:8px}.note{color:var(--muted);font-size:12px;margin-top:4px}
-.btn{display:block;text-align:center;margin-top:16px;padding:14px 16px;border-radius:14px;background:linear-gradient(180deg,var(--red2),#c40f1c);color:#fff;text-decoration:none;font-weight:900;box-shadow:0 10px 26px rgba(232,38,47,.35)}.btn:active{transform:scale(.99)}
-.empty{border:1px dashed #4a4a52;border-radius:22px;padding:28px 20px;text-align:center;color:#d5d5dc;background:rgba(14,14,17,.88);backdrop-filter:blur(6px)}
-footer{margin-top:38px;color:#c9c9d1;font-size:13px;line-height:1.6;text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.9)}footer a{color:var(--red2);font-weight:700}
+:root{color-scheme:dark;--bg:#060607;--panel:#101013;--panel2:#17171c;--line:#2a2a31;--text:#fff;--muted:#b9b9c2;--red:#e8262f;--red2:#ff3b47;--orange:#ff7a00;--radius:20px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(8,8,10,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{width:min(1180px,100%);margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--red);box-shadow:0 0 18px rgba(232,38,47,.45)}
+.brand b{font-size:17px;letter-spacing:.02em;white-space:nowrap}.brand b span{color:var(--red2)}
+.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+nav a{text-decoration:none;color:#e8e8ee;font-size:14px;font-weight:700;padding:9px 11px;border-radius:999px}
+nav a:hover{background:#1d1d23;color:#fff}
+.insta{background:linear-gradient(90deg,var(--red),var(--orange))!important;color:#fff!important;box-shadow:0 6px 20px rgba(232,38,47,.4)}
+@media(max-width:640px){nav a:not(.insta){display:none}.brand b{font-size:15px}}
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 85% -10%,rgba(255,122,0,.28),transparent 60%),radial-gradient(800px 500px at 10% 0%,rgba(232,38,47,.34),transparent 60%),linear-gradient(180deg,#0b0b0e,#060607)}
+.hero::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.035) 46px 48px);transform:skewY(-4deg)}
+.hero-in{position:relative;z-index:1;width:min(1180px,100%);margin:0 auto;padding:52px 18px 46px;text-align:center}
+.hero .kicker{display:inline-block;padding:7px 14px;border:1px solid rgba(255,122,0,.55);border-radius:999px;color:#ffb26b;font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;background:rgba(0,0,0,.35)}
+.hero h1{margin:18px auto 10px;font-size:clamp(36px,8.5vw,72px);line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;font-weight:950}
+.hero h1 .r{color:var(--red2);text-shadow:0 0 34px rgba(232,38,47,.55)}
+.hero p{margin:0 auto;max-width:620px;color:#d9d9e1;font-size:clamp(16px,3.6vw,20px);line-height:1.55}
+.hero .slogan{margin-top:14px;color:#fff;font-weight:800}
+.btn{display:inline-block;text-decoration:none;font-weight:950;letter-spacing:.03em;border-radius:14px;padding:15px 22px;background:linear-gradient(90deg,var(--red),var(--orange));color:#fff;box-shadow:0 12px 30px rgba(232,38,47,.42);transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.hero .btn{margin-top:26px;font-size:16px;text-transform:uppercase}
+.wrap{width:min(1180px,100%);margin:0 auto;padding:8px 16px 56px}
+.sec{margin-top:42px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head h2{margin:0;font-size:clamp(22px,5vw,32px);text-transform:uppercase;letter-spacing:-.01em}
+.sec-head h2 span{color:var(--red2)}
+.sec-head::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--red),var(--orange),transparent)}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:760px){.cats{grid-template-columns:repeat(2,1fr)}.cats .cat:last-child{grid-column:span 2}}
+.cat{cursor:pointer;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));border-radius:var(--radius);padding:20px 12px;text-align:center;color:#fff;font:inherit;transition:border-color .15s,transform .15s}
+.cat:hover{border-color:var(--red);transform:translateY(-2px)}
+.cat .ic{font-size:34px;display:block;margin-bottom:9px;filter:drop-shadow(0 6px 14px rgba(232,38,47,.35))}
+.cat b{font-size:14px;line-height:1.3;display:block}
+.cat.active{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange),0 12px 28px rgba(255,122,0,.18)}
+.featured{display:grid;grid-template-columns:1.05fr 1fr;gap:0;background:linear-gradient(180deg,#191920,#0e0e11);border:1px solid #3a2026;border-radius:26px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 44px rgba(232,38,47,.14)}
+@media(max-width:760px){.featured{grid-template-columns:1fr}}
+.featured .ph{position:relative;min-height:320px}
+.featured .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:760px){.featured .ph{aspect-ratio:4/5;min-height:0}}
+.off{position:absolute;top:16px;left:16px;background:linear-gradient(90deg,var(--red),var(--orange));color:#fff;font-weight:950;padding:9px 14px;border-radius:12px;font-size:17px;box-shadow:0 10px 26px rgba(232,38,47,.5);transform:rotate(-3deg)}
+.fbody{padding:28px 26px;display:flex;flex-direction:column;justify-content:center}
+.tag{color:var(--orange);font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.fbody h3{margin:10px 0 10px;font-size:clamp(24px,5vw,36px);line-height:1.15}
+.desc{color:var(--muted);line-height:1.6;margin:0}
+.benefits{margin:18px 0 4px;padding:0;list-style:none;display:grid;gap:9px}
+.benefits li{color:#ececf1;font-weight:650}
+.benefits li::before{content:"⚡ ";color:var(--orange)}
+.note{color:#8f8f9a;font-size:12.5px;margin-top:14px;line-height:1.5}
+.fbody .btn{margin-top:20px;text-align:center;font-size:17px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:12px}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.card:hover{border-color:#4a2a30;transform:translateY(-3px)}
+.card .ph{position:relative;aspect-ratio:1/1;background:#1b1b20}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .off{font-size:13px;padding:6px 10px;top:10px;left:10px}
+.cbody{padding:15px;display:flex;flex-direction:column;flex:1}
+.cbody h3{margin:7px 0 7px;font-size:16.5px;line-height:1.32}
+.cbody .desc{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cbody .note{margin-top:10px}
+.cbody .btn{margin-top:auto;padding:12px 14px;text-align:center;font-size:14px;text-transform:uppercase}
+.cbody .sp{height:14px}
+.empty{border:1px dashed #3d3d47;border-radius:var(--radius);padding:30px 20px;text-align:center;color:var(--muted);grid-column:1/-1}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{cursor:pointer;border:1px solid var(--line);background:#141419;color:#e8e8ee;border-radius:999px;padding:9px 15px;font:inherit;font-size:13.5px;font-weight:800}
+.chip.active{background:linear-gradient(90deg,var(--red),var(--orange));border-color:transparent;color:#fff}
+.trust{margin-top:46px;border:1px solid var(--line);border-radius:26px;padding:30px 24px;background:radial-gradient(600px 260px at 50% -20%,rgba(232,38,47,.22),transparent 65%),linear-gradient(180deg,#141419,#0c0c0f);text-align:center}
+.trust h2{margin:0 0 10px;font-size:clamp(22px,5vw,30px);text-transform:uppercase}
+.trust p{color:var(--muted);line-height:1.65;max-width:680px;margin:0 auto 8px}
+.trust .btn{margin-top:16px;text-transform:uppercase}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:26px 6px 8px;text-align:center;color:#8f8f9a;font-size:13px;line-height:1.7}
+footer b{color:#fff}
+footer a{color:var(--orange);font-weight:800;text-decoration:none}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.reveal.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="#"><img src="assets/perfil.jpg" alt="Rolê Style BR | Achados"><span><b>ROLÊ <span>STYLE</span> BR</b><small>Achados</small></span></a>
+<nav>
+<a href="#categorias">Categorias</a><a href="#achado-do-dia">Achado do dia</a><a href="#vitrine">Vitrine</a><a href="#historico">Histórico</a>
+<a class="insta" href="https://www.instagram.com/rolestylebr.achados/" target="_blank" rel="noopener">📸 Instagram</a>
+</nav></div></header>
+
+<section class="hero"><div class="hero-in">
+<span class="kicker">🔥 Um achado novo por dia</span>
+<h1>Seu próximo <span class="r">achado</span><br>está aqui!</h1>
+<p>Produtos selecionados para transformar seu rolê: moto, carro, bike, moto elétrica e tecnologia.</p>
+<p class="slogan">“Achados que fazem a diferença no seu rolê!”</p>
+<a class="btn" href="#achado-do-dia">Explorar achados</a>
+</div></section>
+
 <main class="wrap">
-<header>
-<img class="logo" src="assets/perfil.jpg" alt="Rolê Style BR — Achados">
-<h1>Rolê <span>Style</span> BR</h1>
-<p class="sub">Achados para moto, carro, bicicleta e moto elétrica: acessórios, peças e produtos garimpados pra você economizar.</p>
-<div class="badge">🔥 Um achado novo por dia</div>
-<div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><span class="badge" style="margin:0">🏍️ Moto</span><span class="badge" style="margin:0">🚗 Carro</span><span class="badge" style="margin:0">🚲 Bike</span><span class="badge" style="margin:0">⚡ Elétricas</span></div>
-</header>
-<h2 class="section-title">Achado do dia</h2>
-<section id="featured"></section>
-<h2 class="section-title">Achados anteriores</h2>
-<section id="products" class="grid"></section>
+<section class="sec reveal" id="categorias">
+<div class="sec-head"><h2>Explore por <span>categoria</span></h2></div>
+<div class="cats" id="cats"></div>
+</section>
+
+<section class="sec reveal" id="achado-do-dia">
+<div class="sec-head"><h2>🔥 Achado <span>do dia</span></h2></div>
+<div id="featured"></div>
+</section>
+
+<section class="sec reveal" id="vitrine">
+<div class="sec-head"><h2>Vitrine de <span>achados</span></h2></div>
+<div class="grid" id="products"></div>
+</section>
+
+<section class="sec reveal" id="historico">
+<div class="sec-head"><h2>Histórico de <span>achados</span></h2></div>
+<div class="filters" id="filters"></div>
+<div class="grid" id="history"></div>
+</section>
+
+<section class="trust reveal">
+<h2>Acompanhe a <span style="color:var(--red2)">Rolê Style BR</span></h2>
+<p>A Rolê Style BR compartilha achados e recomenda produtos de diferentes categorias. Alguns links podem gerar comissão para a página, sem custo adicional para você. #publi</p>
+<p>Preços, promoções, disponibilidade e condições podem mudar conforme o marketplace. Confira sempre o valor atual na página da oferta.</p>
+<a class="btn" href="https://www.instagram.com/rolestylebr.achados/" target="_blank" rel="noopener">📸 Acompanhe no Instagram</a>
+</section>
+
 <footer>
-<p>As promoções são conferidas na data da publicação e podem mudar no Mercado Livre. Confira o preço atual no link do produto.</p>
-<p>Este site contém links de afiliado. Se você comprar por eles, posso receber uma comissão, sem custo extra para você. #publi</p>
-<p><a href="https://www.instagram.com/rolestylebr.achados/" rel="noopener">@rolestylebr.achados</a></p>
+<p><b>ROLÊ STYLE BR | ACHADOS</b> — Achados que fazem a diferença no seu rolê!</p>
+<p><a href="https://www.instagram.com/rolestylebr.achados/" target="_blank" rel="noopener">@rolestylebr.achados</a></p>
 </footer>
 </main>
+
 <script>
-// Produtos entram aqui, do mais novo para o mais antigo.
-// Exemplo: {title:"", description:"", price:"00% OFF", oldPrice:"", image:"", url:"https://...", category:"Acessórios", checkedAt:"23/12/2026"}
+// Produtos entram aqui, do mais novo para o mais antigo. O primeiro é o Achado do dia.
+// Nunca colocar preço em reais: só a promoção (% OFF) e a data conferida.
 const products = [
 {title:"Câmera veicular GotWire dashcam 3 lentes 1080p", description:"Grava frente, interior e traseira ao mesmo tempo, com visão noturna e gravação em loop. Mais vendido, 4º em Câmera Veicular, nota 4.3 e +5 mil vendidos. Loja oficial GotWire.", price:"59% OFF hoje", oldPrice:"", image:"assets/produto-dashcam-gotwire.jpg", url:"https://meli.la/2qEunc3", category:"🚗 Carro", checkedAt:"27/12/2026"},
 {title:"Par farol milha moto Angel Eye U7 LED auxiliar", description:"Azul e branco, com interruptor e suportes. Mais vendido, 2º em Faróis, nota 4.6 e +10 mil vendidos.", price:"66% OFF hoje", oldPrice:"", image:"assets/produto-farol-u7.jpg", url:"https://meli.la/2CtxQCB", category:"🏍️ Moto", checkedAt:"26/12/2026"},
 {title:"Bag bagageiro Baslu pra scooter elétrica e bike", description:"Material Oxford com P.U., 23,1 x 27 x 38,9 cm, 880 g. Loja oficial Baslu, nota 4.7.", price:"22% OFF", oldPrice:"", image:"assets/produto-bag-baslu.jpg", url:"https://meli.la/1Fkd7AH", category:"⚡ Elétricas", checkedAt:"25/12/2026"},
 {title:"Capa protetora impermeável pra bike e bike elétrica", description:"Proteção UV, tamanho universal. 1º em Capas de Bicicleta no Mercado Livre, nota 4.7 e +10 mil vendidos. Envio Full.", price:"33% OFF", oldPrice:"", image:"assets/produto-capa-bike.jpg", url:"https://meli.la/1vq1o5c", category:"🚲 Bike e elétricas", checkedAt:"24/12/2026"}
 ];
-const card = (p, featured=false) => `
-<article class="card">
-${p.image ? `<img src="${p.image}" alt="${p.title}" loading="lazy">` : ""}
-<div class="body">
-<div class="tag">${featured ? "🔥 Achado do dia" : (p.category || "Achado")}</div>
-<h2>${p.title}</h2>
-<p class="desc">${p.description || ""}</p>
-<div>${p.oldPrice ? `<span class="old">${p.oldPrice}</span>` : ""}<span class="price">${p.price}</span></div>
-<div class="note">Promoção conferida em ${p.checkedAt}. Confira o preço atual no Mercado Livre.</div>
-<a class="btn" href="${p.url}" target="_blank" rel="sponsored nofollow noopener">Ver no Mercado Livre</a>
-</div>
-</article>`;
-const featured = document.getElementById('featured');
-const list = document.getElementById('products');
-if (!products.length) {
-  featured.innerHTML = '<div class="empty"><strong>Estamos reformulando a página.</strong><br>Novos achados chegando por aqui. Volte em breve!</div>';
-  list.innerHTML = '<div class="empty">Os próximos achados vão aparecer nesta área.</div>';
-} else {
-  featured.innerHTML = card(products[0], true);
-  list.innerHTML = products.slice(1).map(p => card(p)).join('') || '<div class="empty">Novos achados a caminho.</div>';
+const CATS=[
+ {key:"moto",icon:"🏍️",label:"Motos e acessórios",match:/moto/i},
+ {key:"carro",icon:"🚗",label:"Carros e acessórios",match:/carro/i},
+ {key:"bike",icon:"🚲",label:"Bikes",match:/bike|bicicleta/i},
+ {key:"eletricas",icon:"⚡",label:"Motos elétricas",match:/el[ée]tric/i},
+ {key:"tech",icon:"📱",label:"Tecnologia e utilidades",match:/tecnologia|utilidade|tech/i}
+];
+const catOf=p=>CATS.filter(c=>c.match.test(p.category||"")).map(c=>c.key);
+let filter="todas";
+const esc=s=>(s||"").replace(/</g,"&lt;");
+const offBadge=p=>p.price?`<span class="off">${esc(p.price.replace(/ hoje$/i,""))}</span>`:"";
+const note=p=>`<div class="note">Promoção conferida em ${esc(p.checkedAt)}. Confira o preço atual na oferta.</div>`;
+const btn=(p,label)=>`<a class="btn" href="${p.url}" target="_blank" rel="sponsored nofollow noopener">${label}</a>`;
+
+function renderFeatured(){
+  const p=products[0], el=document.getElementById('featured');
+  if(!p){el.innerHTML='<div class="empty">Novos achados chegando. Volte em breve!</div>';return;}
+  const benefits=(p.benefits&&p.benefits.length?p.benefits:["Selecionado pela Rolê Style BR","Oferta conferida na data da publicação","Compra direto no marketplace"]);
+  el.innerHTML=`<article class="featured">
+    <div class="ph"><img src="${p.image}" alt="${esc(p.title)}">${offBadge(p)}</div>
+    <div class="fbody">
+      <div class="tag">🔥 Achado do dia • ${esc(p.category||"")}</div>
+      <h3>${esc(p.title)}</h3>
+      <p class="desc">${esc(p.description)}</p>
+      <ul class="benefits">${benefits.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>
+      ${note(p)}${btn(p,"Conferir oferta")}
+    </div></article>`;
 }
+const card=p=>`<article class="card">
+  <div class="ph"><img src="${p.image}" alt="${esc(p.title)}" loading="lazy">${offBadge(p)}</div>
+  <div class="cbody">
+    <div class="tag">${esc(p.category||"Achado")}</div>
+    <h3>${esc(p.title)}</h3>
+    <p class="desc">${esc(p.description)}</p>
+    ${note(p)}<div class="sp"></div>${btn(p,"Ver produto")}
+  </div></article>`;
+function renderGrids(){
+  const rest=products.slice(1);
+  document.getElementById('products').innerHTML=rest.length?rest.map(card).join(""):'<div class="empty">Novos achados a caminho.</div>';
+  const hist=filter==="todas"?products:products.filter(p=>catOf(p).includes(filter));
+  document.getElementById('history').innerHTML=hist.length?hist.map(card).join(""):'<div class="empty">Ainda não há achados nesta categoria. Fica de olho que vem coisa boa!</div>';
+}
+function renderCats(){
+  document.getElementById('cats').innerHTML=CATS.map(c=>
+   `<button class="cat ${filter===c.key?'active':''}" data-cat="${c.key}"><span class="ic">${c.icon}</span><b>${c.label}</b></button>`).join("");
+  document.getElementById('filters').innerHTML=
+   `<button class="chip ${filter==='todas'?'active':''}" data-cat="todas">Todas</button>`+
+   CATS.map(c=>`<button class="chip ${filter===c.key?'active':''}" data-cat="${c.key}">${c.icon} ${c.label}</button>`).join("");
+  document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{
+    filter=b.dataset.cat;renderCats();renderGrids();
+    document.getElementById('historico').scrollIntoView({behavior:'smooth'});
+  });
+}
+renderFeatured();renderCats();renderGrids();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
